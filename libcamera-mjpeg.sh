@@ -59,4 +59,4 @@ echo "🚀 Starting hardware-accelerated broadcast server..."
 echo "🎬 Resolution: ${WIDTH}x${HEIGHT} @ ${FRAMERATE}fps, Quality: ${QUALITY}"
 echo "📡 Stream will be available at: http://<PI_IP>:1984/api/stream.mjpeg?src=video_stream"
 
-./go2rtc -c go2rtc.yaml &
+./go2rtc -c go2rtc.yaml
