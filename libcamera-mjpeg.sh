@@ -1,7 +1,7 @@
 #!/bin/bash
 
-WIDTH=2592
-HEIGHT=1944
+WIDTH=1296
+HEIGHT=972
 FRAMERATE=15
 QUALITY=80
 
@@ -17,8 +17,8 @@ while [[ $# -gt 0 ]]; do
     --help)
       echo "📋 Usage: $0 [options]"
       echo "Options:"
-      echo "  --width, -w WIDTH    📐 Video width (default: 2592)"
-      echo "  --height, -h HEIGHT  📏 Video height (default: 1944)"
+      echo "  --width, -w WIDTH    📐 Video width (default: 1296)"
+      echo "  --height, -h HEIGHT  📏 Video height (default: 972)"
       echo "  --framerate, -f FPS  ⏱️  Framerate (default: 15)"
       echo "  --quality, -q Q      📸 MJPEG quality (default: 80)"
       exit 0
