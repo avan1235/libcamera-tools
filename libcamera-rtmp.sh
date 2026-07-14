@@ -12,6 +12,27 @@ URL=""
 set -e
 set -o pipefail
 
+# Check if ffmpeg is installed, and install it if it is not.
+if ! command -v ffmpeg &> /dev/null
+then
+    echo "ffmpeg could not be found, attempting to install it..."
+    if command -v apt-get &> /dev/null; then
+        sudo apt-get update
+        sudo apt-get install -y ffmpeg
+    elif command -v dnf &> /dev/null; then
+        sudo dnf install -y ffmpeg
+    elif command -v yum &> /dev/null; then
+        sudo yum install -y ffmpeg
+    elif command -v pacman &> /dev/null; then
+        sudo pacman -Syu --noconfirm ffmpeg
+    elif command -v brew &> /dev/null; then
+        brew install ffmpeg
+    else
+        echo "Could not find a supported package manager to install ffmpeg."
+        exit 1
+    fi
+fi
+
 # Parse command line arguments
 while [[ $# -gt 0 ]]; do
   case $1 in
