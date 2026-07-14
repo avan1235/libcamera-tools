@@ -24,10 +24,10 @@ while [[ $# -gt 0 ]]; do
       echo "📋 Usage: $0 [options] --url RTMP_URL"
       echo "Options:"
       echo "  --url, -u URL        🔗 RTMP(S) streaming URL (required)"
-      echo "  --width, -w WIDTH    📐 Video width (default: 1920)"
-      echo "  --height, -h HEIGHT  📏 Video height (default: 1080)"
-      echo "  --framerate, -f FPS  ⏱️  Framerate (default: 30)"
-      echo "  --bitrate, -b BPS    📊 Video bitrate (default: 4800000)"
+      echo "  --width, -w WIDTH    📐 Video width (default: 640)"
+      echo "  --height, -h HEIGHT  📏 Video height (default: 480)"
+      echo "  --framerate, -f FPS  ⏱️  Framerate (default: 15)"
+      echo "  --bitrate, -b BPS    📊 Video bitrate (default: 1000000)"
       exit 0
       ;;
     *) echo "❌ Unknown parameter: $1"; exit 1 ;;
