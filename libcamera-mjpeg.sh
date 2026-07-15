@@ -7,6 +7,27 @@ QUALITY=80
 
 set -e
 
+# Check if rpicam-vid is installed, and install it if it is not.
+if ! command -v rpicam-vid &> /dev/null
+then
+    echo "rpicam-vid could not be found, attempting to install rpicam-apps..."
+    if command -v apt-get &> /dev/null; then
+        sudo apt-get update
+        sudo apt-get install -y rpicam-apps
+    elif command -v dnf &> /dev/null; then
+        sudo dnf install -y rpicam-apps
+    elif command -v yum &> /dev/null; then
+        sudo yum install -y rpicam-apps
+    elif command -v pacman &> /dev/null; then
+        sudo pacman -Syu --noconfirm rpicam-apps
+    elif command -v brew &> /dev/null; then
+        brew install rpicam-apps
+    else
+        echo "Could not find a supported package manager to install rpicam-apps."
+        exit 1
+    fi
+fi
+
 # Parse command line arguments
 while [[ $# -gt 0 ]]; do
   case $1 in
