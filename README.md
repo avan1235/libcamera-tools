@@ -33,7 +33,14 @@
    ```
 2. Use [install.sh](./install.sh) script to install dependencies
 3. `reboot`
-
+4. Create proper script in `/root/script.sh` - based either on [libcamera-mjpeg.sh](./libcamera-mjpeg.sh) or on [libcamera-rtmp.sh](./libcamera-rtmp.sh)
+5. Add [script](./script) with proper configuration in `/etc/init.d/service`, make scripts executable and start service
+   ```bash
+   chmod +x /root/script.sh
+   chmod +x /etc/init.d/service
+   rc-service service start
+   rc-update add service default
+   ```
 ## Streaming scripts
 
 ### libcamera-mjpeg.sh

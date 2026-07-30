@@ -1,0 +1,18 @@
+#!/sbin/openrc-run
+
+name="service"
+description="Persistent background service script"
+
+command="/root/script.sh"
+command_args=""
+
+supervisor="supervise-daemon"
+respawn_delay="5"
+respawn_max="0"
+
+output_log="/var/log/service.log"
+error_log="/var/log/service.err"
+
+depend() {
+    need net
+}
